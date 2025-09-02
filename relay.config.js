@@ -1,7 +1,6 @@
 module.exports = {
-  src: "./src",
-  schema: "./src/app/api/graphql/route.ts",
-  exclude: ["./node_modules/**", "./.next/**"],
   language: "typescript",
+  schema: "schema.graphql",
+  src: "./src",
   artifactDirectory: "./src/__generated__",
 };

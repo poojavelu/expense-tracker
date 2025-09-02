@@ -1,29 +1,16 @@
-import type { Metadata } from "next";
-import { GeistSans } from "next/font/google";
-import "./globals.css";
-import RelayProvider from "@/components/RelayProvider";
+import { ReactNode, useMemo } from 'react';
+import { RelayEnvironmentProvider } from 'react-relay';
+import { createRelayEnvironment } from '../relay/environment';
+import './globals.css';
 
-const geistSans = GeistSans({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
-});
-
-export const metadata: Metadata = {
-  title: "Expense Tracker",
-  description: "Track your daily income and expenses.",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
+  const environment = useMemo(() => createRelayEnvironment(), []);
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} antialiased`}>
-        <RelayProvider>
+      <body>
+        <RelayEnvironmentProvider environment={environment}>
           {children}
-        </RelayProvider>
+        </RelayEnvironmentProvider>
       </body>
     </html>
   );
